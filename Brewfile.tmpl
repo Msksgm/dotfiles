@@ -38,6 +38,7 @@ cask "1password-cli" # 資格情報 CLI の更新と同梱の zsh 補完を Home
 cask "warashi/tap/cage" # 上流の tap が提供する macOS 用バイナリを cask で管理
 
 # GUI アプリ
+cask "balenaetcher"
 # docker_desktop と orbstack は商用の規約があるため、フラグでインストールを制御する
 {{ if hasKey . "install_docker_desktop" -}}
 cask "docker-desktop"
