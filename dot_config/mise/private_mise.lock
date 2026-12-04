@@ -1753,33 +1753,33 @@ url = "https://github.com/tkuchiki/alp/releases/download/v1.0.22/alp_windows_amd
 url_api = "https://api.github.com/repos/tkuchiki/alp/releases/assets/591564137"
 
 [[tools."aqua:twistedpair/google-cloud-sdk"]]
-version = "562.0.0"
+version = "594.0.1"
 backend = "aqua:twistedpair/google-cloud-sdk"
 unsupported_platforms = ["windows-x64"]
 
 [tools."aqua:twistedpair/google-cloud-sdk"."platforms.linux-arm64"]
-checksum = "sha256:a9ebaa0f4020ea0487c2c935af3d4566d1b4a1ccae685c6b7141211fc96424ee"
-url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-562.0.0-linux-arm.tar.gz"
+checksum = "sha256:ab9d36381e5e1de6efb4969ffa71d5c9b4765b7d4a534542dcb0360c062fbbe6"
+url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-594.0.1-linux-arm.tar.gz"
 
 [tools."aqua:twistedpair/google-cloud-sdk"."platforms.linux-arm64-musl"]
-checksum = "sha256:a9ebaa0f4020ea0487c2c935af3d4566d1b4a1ccae685c6b7141211fc96424ee"
-url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-562.0.0-linux-arm.tar.gz"
+checksum = "sha256:ab9d36381e5e1de6efb4969ffa71d5c9b4765b7d4a534542dcb0360c062fbbe6"
+url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-594.0.1-linux-arm.tar.gz"
 
 [tools."aqua:twistedpair/google-cloud-sdk"."platforms.linux-x64"]
-checksum = "sha256:016a4b1702f8c97b585f9ae12c6182762758c17ef5302cb8561c7f6be5cc9af3"
-url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-562.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:8fc798fd0638428551f80277a568112d08afcf9cafd967d1cf39ae0918df2a1d"
+url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-594.0.1-linux-x86_64.tar.gz"
 
 [tools."aqua:twistedpair/google-cloud-sdk"."platforms.linux-x64-musl"]
-checksum = "sha256:016a4b1702f8c97b585f9ae12c6182762758c17ef5302cb8561c7f6be5cc9af3"
-url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-562.0.0-linux-x86_64.tar.gz"
+checksum = "sha256:8fc798fd0638428551f80277a568112d08afcf9cafd967d1cf39ae0918df2a1d"
+url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-594.0.1-linux-x86_64.tar.gz"
 
 [tools."aqua:twistedpair/google-cloud-sdk"."platforms.macos-arm64"]
-checksum = "blake3:eb44524f9569a8e1d5a55e56b825d3591de4211fd947561d6b948ae76ec521e7"
-url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-562.0.0-darwin-arm.tar.gz"
+checksum = "blake3:a74616acf570e40afb2ff8efdc3fb5dc2d5dd4caa66c8599420b36a17bc2517f"
+url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-594.0.1-darwin-arm.tar.gz"
 
 [tools."aqua:twistedpair/google-cloud-sdk"."platforms.macos-x64"]
-checksum = "sha256:3b8cf3dcf9d49a38385b4b7ae0edd23caed70bef196a55c30181e75c1560a8ae"
-url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-562.0.0-darwin-x86_64.tar.gz"
+checksum = "sha256:2ff5c9cf457c0a7ec9edc830cf56a31c99dac8cda7ecaf77e9562fbb53f8ec22"
+url = "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-594.0.1-darwin-x86_64.tar.gz"
 
 [[tools."aqua:typst/typst"]]
 version = "0.15.0"
