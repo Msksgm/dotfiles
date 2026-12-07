@@ -6,10 +6,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/productivity/grill-me/SKILL.md",
-      "skillFolderHash": "8320e7b87f7b208f50ce165b1dd43d1e93c8e801",
+      "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-06-23T22:20:07.028Z",
-      "updatedAt": "2026-06-23T22:21:17.265Z"
+      "updatedAt": "2026-12-07T06:52:47.395Z"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
@@ -28,6 +28,16 @@
       "skillFolderHash": "b499e611b6a983ce6077da555ad55c1fd58b1387",
       "installedAt": "2026-07-28T00:28:54.975Z",
       "updatedAt": "2026-07-28T00:28:54.975Z"
+    },
+    "grilling": {
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "skillFolderHash": "cc8ff87b358cf0330007c7538574bc274154869a",
+      "pluginName": "mattpocock-skills",
+      "installedAt": "2026-12-07T06:51:03.152Z",
+      "updatedAt": "2026-12-07T06:51:03.152Z"
     }
   },
   "dismissed": {
