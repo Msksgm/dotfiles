@@ -2028,6 +2028,38 @@ url = "https://dl.google.com/go/go1.26.3.windows-amd64.zip"
 version = "0.0.0-20260805070807-e18fefd6a776"
 backend = "go:github.com/kohii/slackrun/cmd/slackrun"
 
+[[tools."http:alloy"]]
+version = "6.2.0"
+backend = "http:alloy"
+
+[tools."http:alloy"."platforms.linux-arm64"]
+checksum = "sha256:6037cbeee0e8423c1c468447ed10f5fcf2f2743a2ffc39cb1c81f2905c0fdb9d"
+url = "https://repo.maven.apache.org/maven2/org/alloytools/org.alloytools.alloy.dist/6.2.0/org.alloytools.alloy.dist-6.2.0.jar"
+
+[tools."http:alloy"."platforms.linux-arm64-musl"]
+checksum = "sha256:6037cbeee0e8423c1c468447ed10f5fcf2f2743a2ffc39cb1c81f2905c0fdb9d"
+url = "https://repo.maven.apache.org/maven2/org/alloytools/org.alloytools.alloy.dist/6.2.0/org.alloytools.alloy.dist-6.2.0.jar"
+
+[tools."http:alloy"."platforms.linux-x64"]
+checksum = "sha256:6037cbeee0e8423c1c468447ed10f5fcf2f2743a2ffc39cb1c81f2905c0fdb9d"
+url = "https://repo.maven.apache.org/maven2/org/alloytools/org.alloytools.alloy.dist/6.2.0/org.alloytools.alloy.dist-6.2.0.jar"
+
+[tools."http:alloy"."platforms.linux-x64-musl"]
+checksum = "sha256:6037cbeee0e8423c1c468447ed10f5fcf2f2743a2ffc39cb1c81f2905c0fdb9d"
+url = "https://repo.maven.apache.org/maven2/org/alloytools/org.alloytools.alloy.dist/6.2.0/org.alloytools.alloy.dist-6.2.0.jar"
+
+[tools."http:alloy"."platforms.macos-arm64"]
+checksum = "blake3:f35ffff767b84cff94ae2aa1bc015da365cff4622838a511a20aef016382c426"
+url = "https://repo.maven.apache.org/maven2/org/alloytools/org.alloytools.alloy.dist/6.2.0/org.alloytools.alloy.dist-6.2.0.jar"
+
+[tools."http:alloy"."platforms.macos-x64"]
+checksum = "sha256:6037cbeee0e8423c1c468447ed10f5fcf2f2743a2ffc39cb1c81f2905c0fdb9d"
+url = "https://repo.maven.apache.org/maven2/org/alloytools/org.alloytools.alloy.dist/6.2.0/org.alloytools.alloy.dist-6.2.0.jar"
+
+[tools."http:alloy"."platforms.windows-x64"]
+checksum = "sha256:6037cbeee0e8423c1c468447ed10f5fcf2f2743a2ffc39cb1c81f2905c0fdb9d"
+url = "https://repo.maven.apache.org/maven2/org/alloytools/org.alloytools.alloy.dist/6.2.0/org.alloytools.alloy.dist-6.2.0.jar"
+
 [[tools."http:profilecli"]]
 version = "2.4.1"
 backend = "http:profilecli"

@@ -87,3 +87,13 @@ experimental = true
 version = "2.4.1"
 url = "https://github.com/grafana/pyroscope/releases/download/v{{`{{version}}`}}/profilecli_{{`{{version}}`}}_darwin_arm64.tar.gz"
 checksum = "sha256:e2835585b3601ab9db30483ad242e6ff403a8fb55e09f2f82c54d2525d901a44"
+
+[tools."http:alloy"]
+version = "6.2.0"
+url = "https://repo.maven.apache.org/maven2/org/alloytools/org.alloytools.alloy.dist/{{`{{version}}`}}/org.alloytools.alloy.dist-{{`{{version}}`}}.jar"
+checksum = "sha256:6037cbeee0e8423c1c468447ed10f5fcf2f2743a2ffc39cb1c81f2905c0fdb9d"
+bin = "alloy.jar"
+postinstall = '''
+cd "$MISE_TOOL_INSTALL_PATH" || exit 1
+printf '%s\n' '#!/bin/sh' 'exec java -jar "$(dirname "$0")/alloy.jar" "$@"' > alloy && chmod +x alloy
+'''
