@@ -21,7 +21,7 @@ Personal dotfiles managed by [chezmoi](https://www.chezmoi.io/).
 | `dot_ideavimrc` | `~/.ideavimrc` |
 | `dot_crit.config.json` | `~/.crit.config.json`（crit のグローバル設定。`plan_approve_mode` で plan 承認後の Claude Code permission mode を指定する。プロジェクト側 `.crit.config.json` からは上書き不可） |
 | `dot_config/nvim/` | `~/.config/nvim/` |
-| `dot_config/karabiner/karabiner.json` | `~/.config/karabiner/karabiner.json` |
+| `dot_config/private_karabiner/karabiner.json` | `~/.config/karabiner/karabiner.json` |
 | `dot_config/mise/config.toml.tmpl` | `~/.config/mise/config.toml`（言語ランタイム + aqua バックエンドの主要 CLI ツール群。aqua 未登録のツールは github バックエンド等を使い、npm 配布の WXT は npm バックエンドで管理する。**private tool はここに書かない** — lockfile `mise.lock` を追跡しているため、下記 `config.local.toml` に隔離する） |
 | `dot_config/mise/private_config.local.toml.tmpl` | `~/.config/mise/config.local.toml`（private tool 専用の machine-local config。mode 0600。`private_tool_repo` を設定したマシンでのみ展開され、lockfile は `mise.local.lock` に分離されて追跡されない） |
 | `dot_config/mise/private_mise.lock` | `~/.config/mise/mise.lock`（mise の lockfile。全ツールの version / URL / checksum を複数プラットフォーム分固定して再現性を担保する。mode 0600。**生成物なので手で編集せず** `mise lock -g` → `cp` で同期する。手順は下記 "mise lockfile の更新" 参照） |
