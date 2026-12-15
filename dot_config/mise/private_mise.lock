@@ -162,6 +162,38 @@ url = "https://github.com/ClementTsang/bottom/releases/download/0.14.7/bottom_x8
 url_api = "https://api.github.com/repos/ClementTsang/bottom/releases/assets/491705603"
 provenance = "github-attestations"
 
+[[tools."aqua:Kotlin/kotlin-lsp"]]
+version = "271.3588.0"
+backend = "aqua:Kotlin/kotlin-lsp"
+
+[tools."aqua:Kotlin/kotlin-lsp"."platforms.linux-arm64"]
+checksum = "sha256:a31835754904fb6286a974bb415edbde971a19fb81646fd431601f57cf33ff52"
+url = "https://download.jetbrains.com/language-server/kotlin-server/271.3588.0/kotlin-server-271.3588.0-aarch64.tar.gz"
+
+[tools."aqua:Kotlin/kotlin-lsp"."platforms.linux-arm64-musl"]
+checksum = "sha256:a31835754904fb6286a974bb415edbde971a19fb81646fd431601f57cf33ff52"
+url = "https://download.jetbrains.com/language-server/kotlin-server/271.3588.0/kotlin-server-271.3588.0-aarch64.tar.gz"
+
+[tools."aqua:Kotlin/kotlin-lsp"."platforms.linux-x64"]
+checksum = "sha256:0232cf959ff59e138c7ce2e8665018ca4622cad1088d63aa727e5b4f6ce73717"
+url = "https://download.jetbrains.com/language-server/kotlin-server/271.3588.0/kotlin-server-271.3588.0.tar.gz"
+
+[tools."aqua:Kotlin/kotlin-lsp"."platforms.linux-x64-musl"]
+checksum = "sha256:0232cf959ff59e138c7ce2e8665018ca4622cad1088d63aa727e5b4f6ce73717"
+url = "https://download.jetbrains.com/language-server/kotlin-server/271.3588.0/kotlin-server-271.3588.0.tar.gz"
+
+[tools."aqua:Kotlin/kotlin-lsp"."platforms.macos-arm64"]
+checksum = "sha256:db72f02b4a70936133d66ffbe7540bbed1da3740ab4822dc6684edd04e51b296"
+url = "https://download.jetbrains.com/language-server/kotlin-server/271.3588.0/kotlin-server-271.3588.0-aarch64.sit"
+
+[tools."aqua:Kotlin/kotlin-lsp"."platforms.macos-x64"]
+checksum = "sha256:75685e727b7bb0adcc9d17d9a955d108e4bf6e6c19a6ec838d97315da50cb85a"
+url = "https://download.jetbrains.com/language-server/kotlin-server/271.3588.0/kotlin-server-271.3588.0.sit"
+
+[tools."aqua:Kotlin/kotlin-lsp"."platforms.windows-x64"]
+checksum = "sha256:ef08ed2c0453e34a99214e6f1185de300c83a11971ad232762cad745f37f46ec"
+url = "https://download.jetbrains.com/language-server/kotlin-server/271.3588.0/kotlin-server-271.3588.0.win.zip"
+
 [[tools."aqua:ajeetdsouza/zoxide"]]
 version = "0.9.9"
 backend = "aqua:ajeetdsouza/zoxide"
