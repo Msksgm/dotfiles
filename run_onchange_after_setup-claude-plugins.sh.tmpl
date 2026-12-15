@@ -14,8 +14,8 @@
 # enabled yet its skills/hooks never load.
 #
 # Being a run_onchange script, editing the manifest below changes this file's
-# content, so chezmoi re-runs it on the next apply. `after_` guarantees mise has
-# already installed the `claude` binary (run_onchange_after_install-mise-tools).
+# content, so chezmoi re-runs it on the next apply. Both scripts use `after_`, so
+# setup-claude-plugins sorts after install-mise-tools, which installs claude.
 set -e
 
 # Make brew + mise-managed claude available in this non-interactive shell.
