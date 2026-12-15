@@ -41,7 +41,7 @@ Personal dotfiles managed by [chezmoi](https://www.chezmoi.io/).
 | `dot_claude/plugins/config.json` | `~/.claude/plugins/config.json` |
 | `dot_claude/plugins/private_blocklist.json` | `~/.claude/plugins/blocklist.json` |
 | `dot_claude/symlink_skills` | `~/.claude/skills` → `~/.agents/skills` (symlink) |
-| `dot_agents/dot_skill-lock.json` | `~/.agents/.skill-lock.json` |
+| `dot_agents/dot_skill-lock.json` | GitHub skill の復元用。home から手動同期し、home への配布は除外 |
 | `dot_agents/skills-local/pair-programming/**` | `~/.agents/skills-local/pair-programming/`（日本語・ヒント中心のペアプロ用 skill。インストーラ経由で `~/.agents/skills/pair-programming/` にも展開。明示呼び出し専用: Codex は `$pair-programming`、Claude Code は `/pair-programming`） |
 | `dot_agents/skills-local/codex-version-update/SKILL.md` | `~/.agents/skills-local/codex-version-update/SKILL.md`（この dotfiles の mise/aqua 管理に沿って Codex CLI の version pin、公式 changelog 確認、lock 同期、導入版検証を進める skill。インストーラ経由で `~/.agents/skills/codex-version-update/` にも展開） |
 | `dot_agents/skills-local/pr-critical-review/**` | `~/.agents/skills-local/pr-critical-review/`（根拠付きの PR トリアージを行う Markdown 専用 skill。未採用の図解仕様は `references/` に保管し、インストーラ経由で `~/.agents/skills/pr-critical-review/` にも展開） |
@@ -55,7 +55,7 @@ Personal dotfiles managed by [chezmoi](https://www.chezmoi.io/).
 
 > **Note (共通 CLI ツール管理ルール):** `.chezmoitemplates/cli-tool-management.md` を正本とし、`~/.codex/AGENTS.md` へ展開する。Claude Code は `~/.claude/CLAUDE.md` の `@~/.codex/AGENTS.md` で同じファイルを読むため、Claude 専用の展開先は持たない。ルール変更時は出力テンプレートではなく共通テンプレートを編集する。
 
-> **Note (agent skills):** skill の導入チャネルは2種類ある。① **GitHub lock チャネル**: [`skills`](https://github.com/vercel-labs/skills) CLI で導入する skill の正本は `~/.agents/skills/` (store)。`~/.claude/skills` はそこへの symlink で、Claude Code から同じ skill を共有する。`~/.agents/.skill-lock.json` (どの GitHub ソースから入れたかの記録) を管理対象にしており、これが変わると `run_onchange_after_install-skills.sh` が `chezmoi apply` 時に各 skill を `skills add` で再取得する (Brewfile と同じ仕組み)。skill を追加/削除したら `cp ~/.agents/.skill-lock.json dot_agents/dot_skill-lock.json` で lock を source へ同期してコミットする。② **自作 skill チャネル**: `dot_agents/skills-local/<name>/` に `SKILL.md`（とサポートファイル）を置き、`run_onchange_after_install-local-skills.sh` が `chezmoi apply` 時に `~/.agents/skills/<name>/` へコピーする。GitHub チャネルは lock 外のフォルダを削除しないため両チャネルは共存できる。store 本体 (`~/.agents/skills/**`) は再生成可能なので `.chezmoiignore` で除外（自作スキルの source は `dot_agents/skills-local/` に残る）。自作 skill を**削除**するときは source から消すだけでは足りず、`run_onchange_after_install-local-skills.sh.tmpl` の `REMOVED_SKILLS` 配列（store 側の実体を除去）と `.chezmoiremove`（`~/.agents/skills-local/` 側の残骸を除去。残すと毎回再インストールされる）の2箇所に追記する。
+> **Note (agent skills):** skill の導入チャネルは2種類ある。① **GitHub lock チャネル**: [`skills`](https://github.com/vercel-labs/skills) CLI で導入する skill の正本は `~/.agents/skills/` (store)。`~/.claude/skills` はそこへの symlink で、Claude Code から同じ skill を共有する。スキルの追加・更新・削除後は [`$skill-lock-update`](.agents/skills/skill-lock-update/SKILL.md) に従い、ユーザーが `cp ~/.agents/.skill-lock.json dot_agents/dot_skill-lock.json` で同期する。`run_onchange_after_install-skills.sh` は source から名前・取得元・`skillFolderHash` だけを埋め込み、初回とこれらの変更時に全件の最新版を取得する。日時だけの変更では再実行しない。② **自作 skill チャネル**: `dot_agents/skills-local/<name>/` に `SKILL.md`（とサポートファイル）を置き、`run_onchange_after_install-local-skills.sh` が `chezmoi apply` 時に `~/.agents/skills/<name>/` へコピーする。GitHub チャネルは lock 外のフォルダを削除しないため両チャネルは共存できる。store 本体 (`~/.agents/skills/**`) は再生成可能なので `.chezmoiignore` で除外（自作スキルの source は `dot_agents/skills-local/` に残る）。自作 skill を**削除**するときは source から消すだけでは足りず、`run_onchange_after_install-local-skills.sh.tmpl` の `REMOVED_SKILLS` 配列（store 側の実体を除去）と `.chezmoiremove`（`~/.agents/skills-local/` 側の残骸を除去。残すと毎回再インストールされる）の2箇所に追記する。
 
 > **Note (Claude Code plugins):** プラグインの導入は `run_onchange_after_setup-claude-plugins.sh.tmpl` の **inline manifest**（`MARKETPLACES` / `PLUGINS` 配列）が唯一の source of truth。`chezmoi apply` 時にこのスクリプトが `claude plugin marketplace add` + `claude plugin install` を冪等に流し、marketplace の clone と cache 本体を再生成する（skills store と同じ「ignore して run_onchange で再生成」方式）。Claude Code が実行時に所有する `known_marketplaces.json` / `installed_plugins.json` は `.chezmoiignore` 済みで**追跡しない**（タイムスタンプ等のドリフトが出ない）。有効化状態 `enabledPlugins` は `modify_settings.json.tmpl` が新規マシン用に seed し、以降は Claude Code の値を保持する。現在は公式 LSP (`gopls-lsp` / `kotlin-lsp` / `rust-analyzer-lsp` @ `claude-plugins-official`) と [`ecc`](https://github.com/affaan-m/ECC) (`ecc@ecc`)、[`crit`](https://github.com/tomasz-tomczyk/crit) (`crit@crit`) を管理 (ecc は **Claude Code CLI ≥ v2.1.0** 必須)。Kotlin の言語サーバー本体は mise の `aqua:Kotlin/kotlin-lsp` で管理する。プラグインの増減時は manifest と新規マシン用の初期設定を合わせる。
 
@@ -78,6 +78,7 @@ Personal dotfiles managed by [chezmoi](https://www.chezmoi.io/).
 | `~/.config/configstore/` | 各種ツールの認証情報 |
 | `~/.config/nvim/lazyvim.json` | LazyVim が自動更新する既読状態ファイル |
 | `~/.config/mise/mise.local.lock` | `config.local.toml`（private tool）の lockfile。private repo 名とリリースアセット URL を含むため public repo に置けない。`mise lock -g` を実行すると（`mise.lock` と一緒に）各マシンで自動生成される |
+| `~/.agents/.skill-lock.json` | skills CLI が管理する端末ごとの状態。新規端末ではこのファイルがなくても source から復元できる |
 | `~/.agents/skills/` | skills CLI が GitHub から取得する store。lock から再生成可能 (`run_onchange_after_install-skills.sh`) |
 | `~/.codex/auth.json`, `.codex-global-state.json*`, `installation_id` | Codex の認証・インストール・アプリ状態。機密またはマシン固有 |
 | `~/.codex/history.jsonl`, `session_index.jsonl`, `sessions/`, `archived_sessions/`, `attachments/`, `shell_snapshots/` | 会話・添付・実行環境の履歴。機密情報を含む可能性が高い |
@@ -113,7 +114,7 @@ Personal dotfiles managed by [chezmoi](https://www.chezmoi.io/).
 | `install_docker_desktop` | 手動 (任意) | `Brewfile.tmpl` | 設定したマシンでのみ `cask "docker-desktop"` を install (`hasKey` ゲート) |
 | `.chezmoi.homeDir` | 自動 | `dot_gitconfig.tmpl` | ホームディレクトリのパス (`excludesfile` に使用) |
 | `.chezmoi.sourceDir` | 自動 | `run_onchange_install-packages.sh.tmpl` | source ディレクトリのパス (`Brewfile.tmpl` の場所に使用) |
-| `include "..."` | 自動 (関数) | `run_onchange_install-packages.sh.tmpl` / `run_onchange_after_install-skills.sh.tmpl` / `run_onchange_after_install-local-skills.sh.tmpl` / `run_onchange_after_install-mise-tools.sh.tmpl` | source 相対のファイル内容を埋め込む。`sha256sum` と組み合わせ Brewfile.tmpl / skill-lock / 自作 skill / mise config (`config.toml.tmpl`・`private_config.local.toml.tmpl`・`private_mise.lock`) の変更検知に使用 |
+| `include "..."` | 自動 (関数) | `run_onchange_install-packages.sh.tmpl` / `run_onchange_after_install-skills.sh.tmpl` / `run_onchange_after_install-local-skills.sh.tmpl` / `run_onchange_after_install-mise-tools.sh.tmpl` | source 相対のファイル内容を埋め込む。`sha256sum` と組み合わせ Brewfile.tmpl / 自作 skill / mise config (`config.toml.tmpl`・`private_config.local.toml.tmpl`・`private_mise.lock`) の変更検知に使用。skill-lock は必要な項目だけを JSON で埋め込む |
 
 新たにテンプレートを追加する場合、ファイル名に `.tmpl` を付ければ上記の変数を参照できる。手動変数を増やしたときは**この表と step 4 を更新**すること。
 

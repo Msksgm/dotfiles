@@ -1,14 +1,10 @@
 #!/bin/bash
-# Restore agent skills from the skills lock file (~/.agents/.skill-lock.json).
-# Re-runs on `chezmoi apply` whenever the lock changes (the hash below changes
-# with it, so chezmoi detects a new script — same trick as the Brewfile).
-#
-# Skills are installed into the canonical store ~/.agents/skills/. ~/.claude/skills
-# is a symlink to that store (managed by chezmoi via dot_claude/symlink_skills), so
-# `-a claude-code` writes land in the store. `after_` guarantees that symlink is
-# created before this script runs.
-#
-# skill-lock hash: {{ include "dot_agents/dot_skill-lock.json" | sha256sum }}
+# Restore GitHub skills after the ~/.claude/skills symlink is in place.
+# Only these fields affect run_onchange. The CLI owns the live lock.
+{{- $skills := dict }}
+{{- range $name, $meta := (include "dot_agents/dot_skill-lock.json" | mustFromJson).skills }}
+{{-   $_ := set $skills $name (pick $meta "source" "skillFolderHash") }}
+{{- end }}
 set -e
 
 # Make brew + mise-managed node/npx available in this non-interactive shell.
@@ -23,20 +19,15 @@ fi
 # Ensure the canonical store exists so the ~/.claude/skills symlink is not dangling.
 mkdir -p "$HOME/.agents/skills"
 
-LOCK="$HOME/.agents/.skill-lock.json"
-[ -f "$LOCK" ] || exit 0
-
-# `skills add` always (re)writes the store at ~/.agents/skills/ and fetches the
-# latest version from each skill's GitHub source (the lock pins the source, not an
-# exact hash — same reproducibility model as the Brewfile).
-node -e '
-  const fs = require("fs");
-  const lock = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
-  for (const [name, meta] of Object.entries(lock.skills || {})) {
-    if (meta && meta.source) console.log(name + " " + meta.source);
-  }
-' "$LOCK" | while read -r name source; do
-  [ -n "$name" ] || continue
-  echo "skills: installing $name from $source"
-  npx -y skills@1.5.13 add "$source" -g -s "$name" -a claude-code -y
-done
+# The hash triggers a refresh. skills add fetches the latest upstream version.
+node <<'NODE'
+const { execFileSync } = require("node:child_process");
+const skills = {{ $skills | toJson }};
+for (const [name, { source }] of Object.entries(skills)) {
+  if (!source) throw new Error(`Missing source for ${name}`);
+  console.log(`skills: installing ${name} from ${source}`);
+  execFileSync("npx", [
+    "-y", "skills@1.5.13", "add", source, "-g", "-s", name, "-a", "claude-code", "-y"
+  ], { stdio: ["ignore", "inherit", "inherit"] });
+}
+NODE

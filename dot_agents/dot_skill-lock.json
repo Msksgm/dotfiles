@@ -9,35 +9,35 @@
       "skillFolderHash": "3df14e2d3a89459bf300614be9247e3ce74798f8",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-06-23T22:20:07.028Z",
-      "updatedAt": "2026-12-07T06:52:47.395Z"
+      "updatedAt": "2026-12-15T07:45:05.865Z"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
       "skillPath": "skills/find-skills/SKILL.md",
-      "skillFolderHash": "eb6a23305aea6e340d14b9de3766e721f9f4861b",
+      "skillFolderHash": "58cfe75d8ea41708ad2d4b8e8985e1c6358b3c68",
       "installedAt": "2026-06-23T22:20:12.277Z",
-      "updatedAt": "2026-06-23T22:20:12.277Z"
+      "updatedAt": "2026-12-15T07:45:03.641Z"
     },
     "herdr": {
       "source": "ogulcancelik/herdr",
       "sourceType": "github",
       "sourceUrl": "https://github.com/ogulcancelik/herdr.git",
-      "skillPath": "SKILL.md",
-      "skillFolderHash": "b499e611b6a983ce6077da555ad55c1fd58b1387",
+      "skillPath": "skills/herdr/SKILL.md",
+      "skillFolderHash": "2be0d86d481d1bb29c62e11ef37b78d27d01b478",
       "installedAt": "2026-07-28T00:28:54.975Z",
-      "updatedAt": "2026-07-28T00:28:54.975Z"
+      "updatedAt": "2026-12-15T07:45:12.495Z"
     },
     "grilling": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/productivity/grilling/SKILL.md",
-      "skillFolderHash": "cc8ff87b358cf0330007c7538574bc274154869a",
+      "skillFolderHash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-12-07T06:51:03.152Z",
-      "updatedAt": "2026-12-07T06:51:03.152Z"
+      "updatedAt": "2026-12-15T07:45:07.399Z"
     }
   },
   "dismissed": {
