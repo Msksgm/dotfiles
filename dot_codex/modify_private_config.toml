@@ -121,9 +121,9 @@ if ! awk '
     managed["default_permissions"] = "default_permissions = \"workspace-agents-write\""
     managed["approval_policy"] = "approval_policy = \"never\""
     managed["personality"] = "personality = \"pragmatic\""
-    managed["model"] = "model = \"gpt-6-astra\""
+    managed["model"] = "model = \"gpt-6.3-astra\""
     managed["model_context_window"] = "model_context_window = 1050000"
-    managed["model_reasoning_effort"] = "model_reasoning_effort = \"low\""
+    managed["model_reasoning_effort"] = "model_reasoning_effort = \"medium\""
     managed["service_tier"] = "service_tier = \"default\""
     managed["plan_mode_reasoning_effort"] = "plan_mode_reasoning_effort = \"high\""
   }
